@@ -11,7 +11,7 @@ class AuthService {
     try {
       final response = await ApiClient.post(
         ApiConstants.login,
-        {
+        body: {
           'email': email,
           'password': password,
         },
@@ -38,7 +38,7 @@ class AuthService {
     try {
       final response = await ApiClient.post(
         ApiConstants.signup,
-        {
+        body: {
           'name': name,
           'email': email,
           'password': password,
@@ -60,6 +60,5 @@ class AuthService {
 
   Future<void> logout() async {
     // Local logout is handled by AuthRepository.
-    // A backend logout endpoint can be added when available.
   }
 }
