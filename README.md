@@ -29,7 +29,7 @@ Prerequisites
 Installation
 
 1. Clone the repository:bash
-git clone https://github.com
+git clone https://github.com/coding-with-saad/Smart-Parking-Reservation-System
 cd smart-parking-system
 Use code with caution.
 2. Install dependencies:bash
