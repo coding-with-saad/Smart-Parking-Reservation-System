@@ -118,4 +118,39 @@ class Booking {
     return status == BookingStatus.upcoming ||
         status == BookingStatus.active;
   }
+
+  // Create an updated copy of the booking
+  Booking copyWith({
+    String? id,
+    String? userId,
+    String? parkingLotId,
+    String? parkingLotName,
+    String? parkingAddress,
+    String? slotId,
+    String? slotNumber,
+    String? vehicleNumber,
+    DateTime? bookingDate,
+    DateTime? startTime,
+    DateTime? endTime,
+    double? totalAmount,
+    BookingStatus? status,
+    DateTime? createdAt,
+  }) {
+    return Booking(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      parkingLotId: parkingLotId ?? this.parkingLotId,
+      parkingLotName: parkingLotName ?? this.parkingLotName,
+      parkingAddress: parkingAddress ?? this.parkingAddress,
+      slotId: slotId ?? this.slotId,
+      slotNumber: slotNumber ?? this.slotNumber,
+      vehicleNumber: vehicleNumber ?? this.vehicleNumber,
+      bookingDate: bookingDate ?? this.bookingDate,
+      startTime: startTime ?? this.startTime,
+      endTime: endTime ?? this.endTime,
+      totalAmount: totalAmount ?? this.totalAmount,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
 }
