@@ -7,7 +7,7 @@ import '../core/services/location_service.dart';
 
 class MapsService {
   /// Get the user's current location.
-  Future<Position> getCurrentLocation() async {
+  Future<Position?> getCurrentLocation() async {
     return LocationService.getCurrentLocation();
   }
 
