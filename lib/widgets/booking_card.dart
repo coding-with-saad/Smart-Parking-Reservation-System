@@ -56,7 +56,7 @@ class BookingCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      booking.parkingName,
+                      booking.parkingLotName,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -96,7 +96,7 @@ class BookingCard extends StatelessWidget {
               const SizedBox(height: 8),
               _infoRow(
                 Icons.access_time,
-                '${booking.startTime} - ${booking.endTime}',
+                '${DateFormat('hh:mm a').format(booking.startTime)} - ${DateFormat('hh:mm a').format(booking.endTime)}',
               ),
               const SizedBox(height: 8),
               _infoRow(
