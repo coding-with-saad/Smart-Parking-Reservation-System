@@ -31,7 +31,7 @@ class CustomButton extends StatelessWidget {
             width: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2.5,
-              color: AppColors.white,
+              color: Colors.white,
             ),
           )
         : Row(
@@ -77,7 +77,7 @@ class CustomButton extends StatelessWidget {
               onPressed: isLoading ? null : onPressed,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.white,
+                foregroundColor: Colors.white,
                 disabledBackgroundColor: AppColors.primary.withValues(
                   alpha: 0.5,
                 ),
@@ -91,4 +91,3 @@ class CustomButton extends StatelessWidget {
     );
   }
 }
-
