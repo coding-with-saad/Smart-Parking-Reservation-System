@@ -1,4 +1,6 @@
 
+import 'dart:math';
+
 import '../models/parking_lot.dart';
 import '../models/parking_slot.dart';
 import '../services/parking_api_service.dart';
@@ -23,7 +25,7 @@ class ParkingRepository {
   Future<List<ParkingLot>> getNearbyParking({
     required double latitude,
     required double longitude,
-    double radiusInKm = 10,
+    double maxDistanceKm = 20,
   }) async {
     final parkingLots = await getParkingLocations();
 
@@ -35,7 +37,7 @@ class ParkingRepository {
         parking.longitude,
       );
 
-      return distance <= radiusInKm;
+      return distance <= maxDistanceKm;
     }).toList();
 
     nearbyLots.sort((a, b) {
@@ -59,7 +61,7 @@ class ParkingRepository {
     return nearbyLots;
   }
 
-  // Calculate distance in kilometers using Haversine formula
+  // Calculate distance using Haversine formula
   double _calculateDistance(
     double lat1,
     double lon1,
