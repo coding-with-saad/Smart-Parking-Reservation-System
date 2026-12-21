@@ -155,7 +155,7 @@ class Booking {
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
       totalAmount: totalAmount ?? this.totalAmount,
-      status: status ?? this.storedStatus,
+      status: status ?? storedStatus,
       createdAt: createdAt ?? this.createdAt,
     );
   }
