@@ -10,14 +10,44 @@ class ParkingProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
 
+  String _selectedVehicleType = 'Car';
+
+  static const List<String> supportedVehicleTypes = [
+    'Car',
+    'Bike',
+    'Truck',
+    'Rickshaw',
+    'Other',
+  ];
+
   List<ParkingLot> get parkingLots => List.unmodifiable(_parkingLots);
 
   bool get isLoading => _isLoading;
 
   String? get errorMessage => _errorMessage;
 
-  List<ParkingLot> get availableParkingLots =>
-      _parkingLots.where((lot) => lot.hasAvailableSlots).toList();
+  String get selectedVehicleType => _selectedVehicleType;
+
+  void setSelectedVehicleType(String type) {
+    if (_selectedVehicleType != type) {
+      _selectedVehicleType = type;
+      notifyListeners();
+    }
+  }
+
+  /// Returns parking locations that are eligible for the selected vehicle type.
+  List<ParkingLot> get eligibleParkingLots => _parkingLots
+      .where((lot) => lot.isVehicleTypeAllowed(_selectedVehicleType))
+      .toList();
+
+  /// Returns parking locations that have available slots AND are eligible for the selected vehicle type.
+  List<ParkingLot> get availableParkingLots => _parkingLots
+      .where(
+        (lot) =>
+            lot.hasAvailableSlots &&
+            lot.isVehicleTypeAllowed(_selectedVehicleType),
+      )
+      .toList();
 
   Future<void> loadParkingLots() async {
     _isLoading = true;

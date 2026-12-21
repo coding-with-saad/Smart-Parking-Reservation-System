@@ -100,4 +100,31 @@ class Validators {
 
     return null;
   }
+
+  // Validate vehicle registration number
+  static String? validateVehicleNumber(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your vehicle registration number';
+    }
+
+    final trimmed = value.trim();
+
+    final validCharsRegex = RegExp(r'^[a-zA-Z0-9\s-]+$');
+    if (!validCharsRegex.hasMatch(trimmed)) {
+      return 'Vehicle number should only contain letters, numbers, hyphens, and spaces';
+    }
+
+    final hasLetter = RegExp(r'[a-zA-Z]').hasMatch(trimmed);
+    final hasDigit = RegExp(r'[0-9]').hasMatch(trimmed);
+
+    if (!hasLetter || !hasDigit) {
+      return 'Vehicle number must contain both letters and numbers (e.g. ABC-123)';
+    }
+
+    if (trimmed.length < 3 || trimmed.length > 15) {
+      return 'Please enter a valid vehicle registration number (3 to 15 characters)';
+    }
+
+    return null;
+  }
 }

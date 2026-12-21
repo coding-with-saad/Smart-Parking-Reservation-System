@@ -85,4 +85,20 @@ class ParkingLot {
     final occupiedSlots = totalSlots - availableSlots;
     return (occupiedSlots / totalSlots).clamp(0.0, 1.0);
   }
+
+  // Check vehicle type eligibility based on parking city rules
+  bool isVehicleTypeAllowed(String vehicleType) {
+    final c = city.trim().toLowerCase();
+    final v = vehicleType.trim().toLowerCase();
+
+    if (c.contains('islamabad')) {
+      if (v == 'truck') return false;
+      return true;
+    } else if (c.contains('rawalpindi')) {
+      if (v == 'rickshaw' || v == 'other') return false;
+      return true;
+    }
+
+    return true;
+  }
 }
