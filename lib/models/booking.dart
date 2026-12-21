@@ -13,7 +13,7 @@ class Booking {
   final DateTime startTime;
   final DateTime endTime;
   final double totalAmount;
-  final BookingStatus status;
+  final BookingStatus storedStatus;
   final DateTime createdAt;
 
   const Booking({
@@ -29,9 +29,26 @@ class Booking {
     required this.startTime,
     required this.endTime,
     required this.totalAmount,
-    this.status = BookingStatus.upcoming,
+    BookingStatus status = BookingStatus.upcoming,
     required this.createdAt,
-  });
+  }) : storedStatus = status;
+
+  /// Dynamically computes the real-time status based on current time.
+  BookingStatus get status {
+    if (storedStatus == BookingStatus.cancelled) {
+      return BookingStatus.cancelled;
+    }
+
+    final now = DateTime.now();
+
+    if (now.isAfter(endTime)) {
+      return BookingStatus.completed;
+    } else if (now.isBefore(startTime)) {
+      return BookingStatus.upcoming;
+    } else {
+      return BookingStatus.active;
+    }
+  }
 
   // Convert JSON into Booking object
   factory Booking.fromJson(Map<String, dynamic> json) {
@@ -138,7 +155,7 @@ class Booking {
       startTime: startTime ?? this.startTime,
       endTime: endTime ?? this.endTime,
       totalAmount: totalAmount ?? this.totalAmount,
-      status: status ?? this.status,
+      status: status ?? this.storedStatus,
       createdAt: createdAt ?? this.createdAt,
     );
   }
