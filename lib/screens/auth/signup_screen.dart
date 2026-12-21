@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
-import '../app_bottom_navigation.dart';
+import '../../widgets/app_bottom_navigation.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
