@@ -11,209 +11,153 @@ class ProfileScreen extends StatelessWidget {
   Future<void> _logout(BuildContext context) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: const Text('Logout'),
-          content: const Text(
-            'Are you sure you want to logout?',
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Logout'),
+        content: const Text(
+          'Are you sure you want to logout?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Logout'),
-            ),
-          ],
-        );
-      },
+          ElevatedButton(
+            onPressed: () =>
+                Navigator.pop(dialogContext, true),
+            child: const Text('Logout'),
+          ),
+        ],
+      ),
     );
 
     if (confirmed != true || !context.mounted) return;
 
-    try {
-      await context.read<AuthProvider>().logout();
+    await context.read<AuthProvider>().logout();
 
-      if (!context.mounted) return;
+    if (!context.mounted) return;
 
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(
-          builder: (_) => const LoginScreen(),
-        ),
-            (route) => false,
-      );
-    } catch (e) {
-      if (!context.mounted) return;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(),
+      ),
+          (route) => false,
+    );
+  }
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Logout failed: $e')),
-      );
-    }
+  void _showAbout(BuildContext context) {
+    showAboutDialog(
+      context: context,
+      applicationName: 'SmartPark',
+      applicationVersion: '1.0.0',
+      applicationLegalese:
+      'Smart Parking and Reservation System',
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<AuthProvider>(
-      builder: (context, authProvider, child) {
-        final user = authProvider.user;
+    final authProvider = context.watch<AuthProvider>();
+    final user = authProvider.user;
 
-        return Scaffold(
-          appBar: AppBar(
-            title: const Text(
-              'My Profile',
-              style: TextStyle(fontWeight: FontWeight.bold),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('My Profile'),
+        centerTitle: true,
+      ),
+      body: user == null
+          ? const Center(
+        child: Text('No user information available.'),
+      )
+          : ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const SizedBox(height: 20),
+
+          CircleAvatar(
+            radius: 48,
+            child: Text(
+              user.fullName.isNotEmpty
+                  ? user.fullName[0].toUpperCase()
+                  : 'U',
+              style: const TextStyle(fontSize: 32),
             ),
           ),
-          body: user == null
-              ? const Center(
-            child: Text('Please login to view your profile.'),
-          )
-              : ListView(
-            padding: const EdgeInsets.all(20),
-            children: [
-              const SizedBox(height: 20),
 
-              CircleAvatar(
-                radius: 48,
-                child: Text(
-                  user.name.isNotEmpty
-                      ? user.name[0].toUpperCase()
-                      : 'U',
-                  style: const TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+          const SizedBox(height: 16),
 
-              const SizedBox(height: 14),
-
-              Text(
-                user.name,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 5),
-
-              Text(
-                user.email,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Theme.of(context)
-                      .colorScheme
-                      .onSurfaceVariant,
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              const Text(
-                'Account Settings',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 12),
-
-              Card(
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: const Icon(Icons.person_outline),
-                      title: const Text('Personal Information'),
-                      subtitle: const Text('View your account details'),
-                      onTap: () {
-                        showDialog<void>(
-                          context: context,
-                          builder: (dialogContext) {
-                            return AlertDialog(
-                              title: const Text('Personal Information'),
-                              content: Text(
-                                'Name: ${user.name}\n'
-                                    'Email: ${user.email}\n'
-                                    'Phone: ${user.phone}',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () {
-                                    Navigator.pop(dialogContext);
-                                  },
-                                  child: const Text('Close'),
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      },
-                    ),
-
-                    const Divider(height: 1),
-
-                    ListTile(
-                      leading: const Icon(Icons.calendar_month),
-                      title: const Text('My Bookings'),
-                      subtitle: const Text('Manage your reservations'),
-                      onTap: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Open Bookings from bottom navigation.',
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-
-                    const Divider(height: 1),
-
-                    ListTile(
-                      leading: const Icon(Icons.info_outline),
-                      title: const Text('About SmartPark'),
-                      subtitle: const Text(
-                        'Smart Parking and Reservation System',
-                      ),
-                      onTap: () {
-                        showAboutDialog(
-                          context: context,
-                          applicationName: 'SmartPark',
-                          applicationVersion: '1.0.0',
-                          applicationLegalese:
-                          'Smart Parking and Reservation System',
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 25),
-
-              OutlinedButton.icon(
-                onPressed: () => _logout(context),
-                icon: const Icon(
-                  Icons.logout,
-                  color: Colors.red,
-                ),
-                label: const Text(
-                  'Logout',
-                  style: TextStyle(color: Colors.red),
-                ),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ],
+          Center(
+            child: Text(
+              user.fullName,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge,
+            ),
           ),
-        );
-      },
+
+          const SizedBox(height: 6),
+
+          Center(
+            child: Text(user.email),
+          ),
+
+          const SizedBox(height: 30),
+
+          const Text(
+            'Account Information',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: const Text('Full Name'),
+            subtitle: Text(user.fullName),
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.email_outlined),
+            title: const Text('Email'),
+            subtitle: Text(user.email),
+          ),
+
+          ListTile(
+            leading: const Icon(Icons.phone_outlined),
+            title: const Text('Phone Number'),
+            subtitle: Text(
+              user.phoneNumber.isEmpty
+                  ? 'Not provided'
+                  : user.phoneNumber,
+            ),
+          ),
+
+          const Divider(height: 30),
+
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About SmartPark'),
+            trailing:
+            const Icon(Icons.chevron_right),
+            onTap: () => _showAbout(context),
+          ),
+
+          ListTile(
+            leading: const Icon(
+              Icons.logout,
+              color: Colors.red,
+            ),
+            title: const Text(
+              'Logout',
+              style: TextStyle(color: Colors.red),
+            ),
+            onTap: () => _logout(context),
+          ),
+        ],
+      ),
     );
   }
 }
