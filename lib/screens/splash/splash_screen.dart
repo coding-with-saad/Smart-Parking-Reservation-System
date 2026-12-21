@@ -1,73 +1,93 @@
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-class SplashScreen extends StatelessWidget {
+import '../../providers/auth_provider.dart';
+import '../../widgets/app_bottom_navigation.dart';
+import '../auth/login_screen.dart';
+
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).colorScheme.primary;
+  State<SplashScreen> createState() => _SplashScreenState();
+}
 
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _checkAuthentication();
+  }
+
+  Future<void> _checkAuthentication() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    final authProvider = context.read<AuthProvider>();
+
+    await authProvider.loadUser();
+
+    if (!mounted) return;
+
+    final Widget destination = authProvider.isLoggedIn
+        ? const AppBottomNavigation()
+        : const LoginScreen();
+
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => destination,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              const Color(0xFF142D4E),
-              primaryColor,
+              Color(0xFF123C69),
+              Color(0xFF205A91),
+              Color(0xFF3978AC),
             ],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
         ),
-        child: SafeArea(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                height: 115,
-                width: 115,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Icon(
-                  Icons.local_parking_rounded,
-                  size: 75,
-                  color: primaryColor,
-                ),
+        child: const Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.local_parking_rounded,
+              size: 90,
+              color: Colors.white,
+            ),
+            SizedBox(height: 20),
+            Text(
+              'SmartPark',
+              style: TextStyle(
+                fontSize: 34,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
               ),
-              const SizedBox(height: 25),
-              const Text(
-                'SmartPark',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 34,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
+            ),
+            SizedBox(height: 8),
+            Text(
+              'Smart Parking & Reservation System',
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.white70,
               ),
-              const SizedBox(height: 10),
-              const Text(
-                'Smart Parking & Reservation System',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                ),
-              ),
-              const SizedBox(height: 45),
-              const SizedBox(
-                height: 28,
-                width: 28,
-                child: CircularProgressIndicator(
-                  color: Colors.white,
-                  strokeWidth: 2.5,
-                ),
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 40),
+            CircularProgressIndicator(
+              color: Colors.white,
+            ),
+          ],
         ),
       ),
     );
