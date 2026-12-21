@@ -18,15 +18,19 @@ class BookingProvider extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   List<Booking> get upcomingBookings => _bookings
-      .where((booking) => booking.status == BookingStatus.upcoming)
+      .where((b) => b.status == BookingStatus.upcoming)
       .toList();
 
   List<Booking> get activeBookings => _bookings
-      .where((booking) => booking.status == BookingStatus.active)
+      .where((b) => b.status == BookingStatus.active)
       .toList();
 
   List<Booking> get completedBookings => _bookings
-      .where((booking) => booking.status == BookingStatus.completed)
+      .where((b) => b.status == BookingStatus.completed)
+      .toList();
+
+  List<Booking> get cancelledBookings => _bookings
+      .where((b) => b.status == BookingStatus.cancelled)
       .toList();
 
   Future<void> loadBookings() async {
@@ -44,9 +48,52 @@ class BookingProvider extends ChangeNotifier {
     }
   }
 
+  bool _isSameDate(DateTime first, DateTime second) {
+    return first.year == second.year &&
+        first.month == second.month &&
+        first.day == second.day;
+  }
+
+  bool _hasTimeConflict(Booking newBooking) {
+    return _bookings.any((existing) {
+      if (existing.id == newBooking.id) return false;
+
+      if (existing.parkingLotId != newBooking.parkingLotId ||
+          existing.slotId != newBooking.slotId) {
+        return false;
+      }
+
+      if (!_isSameDate(existing.bookingDate, newBooking.bookingDate)) {
+        return false;
+      }
+
+      if (existing.status == BookingStatus.cancelled ||
+          existing.status == BookingStatus.completed) {
+        return false;
+      }
+
+      // Two bookings conflict when their time ranges overlap.
+      return newBooking.startTime.isBefore(existing.endTime) &&
+          newBooking.endTime.isAfter(existing.startTime);
+    });
+  }
+
   Future<bool> addBooking(Booking booking) async {
     try {
       _errorMessage = null;
+
+      if (!booking.endTime.isAfter(booking.startTime)) {
+        throw Exception('End time must be later than start time.');
+      }
+
+      // Refresh saved bookings before checking availability.
+      _bookings = await _repository.getBookings();
+
+      if (_hasTimeConflict(booking)) {
+        throw Exception(
+          'This parking slot is already booked for the selected time.',
+        );
+      }
 
       await _repository.saveBooking(booking);
 
@@ -57,7 +104,6 @@ class BookingProvider extends ChangeNotifier {
     } catch (e) {
       _errorMessage = e.toString();
       notifyListeners();
-
       return false;
     }
   }
@@ -75,7 +121,6 @@ class BookingProvider extends ChangeNotifier {
     } catch (e) {
       _errorMessage = e.toString();
       notifyListeners();
-
       return false;
     }
   }

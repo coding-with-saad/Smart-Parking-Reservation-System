@@ -48,9 +48,7 @@ class _BookingConfirmationScreenState
       return;
     }
 
-    setState(() {
-      _isSaving = true;
-    });
+    setState(() => _isSaving = true);
 
     try {
       final booking = Booking(
@@ -70,19 +68,25 @@ class _BookingConfirmationScreenState
         createdAt: DateTime.now(),
       );
 
+      final success =
       await context.read<BookingProvider>().addBooking(booking);
 
       if (!mounted) return;
 
-      _showSuccessDialog();
+      if (success) {
+        await _showSuccessDialog();
+      } else {
+        _showMessage(
+          context.read<BookingProvider>().errorMessage ??
+              'Unable to save booking.',
+        );
+      }
     } catch (e) {
       if (!mounted) return;
       _showMessage('Booking failed: $e');
     } finally {
       if (mounted) {
-        setState(() {
-          _isSaving = false;
-        });
+        setState(() => _isSaving = false);
       }
     }
   }
@@ -174,7 +178,6 @@ class _BookingConfirmationScreenState
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 25),
-
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -191,7 +194,6 @@ class _BookingConfirmationScreenState
                   const SizedBox(height: 6),
                   Text(widget.parkingLot.address),
                   const Divider(height: 25),
-
                   _detailRow(
                     'Parking Slot',
                     widget.parkingSlot.slotNumber,
@@ -206,8 +208,7 @@ class _BookingConfirmationScreenState
                   ),
                   _detailRow(
                     'Booking Date',
-                    DateFormat('dd MMM yyyy')
-                        .format(widget.bookingDate),
+                    DateFormat('dd MMM yyyy').format(widget.bookingDate),
                   ),
                   _detailRow(
                     'Start Time',
@@ -226,9 +227,7 @@ class _BookingConfirmationScreenState
               ),
             ),
           ),
-
           const SizedBox(height: 24),
-
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
@@ -237,14 +236,7 @@ class _BookingConfirmationScreenState
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: _isSaving
-                  ? const SizedBox(
-                height: 22,
-                width: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                  ? const CircularProgressIndicator()
                   : const Text('Confirm Booking'),
             ),
           ),
