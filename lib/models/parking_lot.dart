@@ -92,11 +92,11 @@ class ParkingLot {
     final v = vehicleType.trim().toLowerCase();
 
     if (c.contains('islamabad')) {
-      if (v == 'truck') return false;
-      return true;
+      // Islamabad: Only Bike and Car allowed
+      return v == 'bike' || v == 'car';
     } else if (c.contains('rawalpindi')) {
-      if (v == 'rickshaw' || v == 'other') return false;
-      return true;
+      // Rawalpindi: Bike, Car, and Truck allowed
+      return v == 'bike' || v == 'car' || v == 'truck';
     }
 
     return true;
