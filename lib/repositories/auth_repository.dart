@@ -14,8 +14,8 @@ class AuthRepository {
       }
 
       return AppUser.fromJson(userData);
-    } catch (e) {
-      throw Exception('Failed to load user: $e');
+    } catch (_) {
+      return null;
     }
   }
 
@@ -23,15 +23,11 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
-    try {
-      final user = await _authService.login(email: email, password: password);
+    final user = await _authService.login(email: email, password: password);
 
-      await StorageService.saveUser(user.toJson());
+    await StorageService.saveUser(user.toJson());
 
-      return user;
-    } catch (e) {
-      throw Exception('Login failed: $e');
-    }
+    return user;
   }
 
   Future<AppUser> signup({
@@ -40,28 +36,23 @@ class AuthRepository {
     required String password,
     required String phone,
   }) async {
-    try {
-      final user = await _authService.signup(
-        name: name,
-        email: email,
-        password: password,
-        phone: phone,
-      );
+    final user = await _authService.signup(
+      name: name,
+      email: email,
+      password: password,
+      phone: phone,
+    );
 
-      await StorageService.saveUser(user.toJson());
+    await StorageService.saveUser(user.toJson());
 
-      return user;
-    } catch (e) {
-      throw Exception('Signup failed: $e');
-    }
+    return user;
   }
 
   Future<void> logout() async {
     try {
       await _authService.logout();
+    } finally {
       await StorageService.clearUser();
-    } catch (e) {
-      throw Exception('Logout failed: $e');
     }
   }
 }

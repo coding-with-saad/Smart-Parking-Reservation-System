@@ -26,7 +26,7 @@ class AuthProvider extends ChangeNotifier {
     try {
       _user = await _repository.getCurrentUser();
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = _cleanErrorMessage(e.toString());
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -43,7 +43,7 @@ class AuthProvider extends ChangeNotifier {
 
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = _cleanErrorMessage(e.toString());
       return false;
     } finally {
       _isLoading = false;
@@ -71,7 +71,7 @@ class AuthProvider extends ChangeNotifier {
 
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = _cleanErrorMessage(e.toString());
       return false;
     } finally {
       _isLoading = false;
@@ -88,10 +88,14 @@ class AuthProvider extends ChangeNotifier {
       _user = null;
       _errorMessage = null;
     } catch (e) {
-      _errorMessage = e.toString();
+      _errorMessage = _cleanErrorMessage(e.toString());
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  String _cleanErrorMessage(String rawError) {
+    return rawError.replaceAll(RegExp(r'^(Exception:\s*)+'), '');
   }
 }
