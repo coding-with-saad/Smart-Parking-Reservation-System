@@ -1,9 +1,12 @@
 
 import 'package:flutter/material.dart';
-import '../../core/constants/app_colors.dart';
-import '../../core/utils/validators.dart';
+import 'package:provider/provider.dart';
+
+import '../../providers/auth_provider.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
+import '../../widgets/app_bottom_navigation.dart';
+import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,10 +17,42 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
   bool _obscurePassword = true;
+
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    final authProvider = context.read<AuthProvider>();
+
+    final success = await authProvider.login(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+
+    if (!mounted) return;
+
+    if (success) {
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (_) => const AppBottomNavigation(),
+        ),
+            (route) => false,
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            authProvider.errorMessage ?? 'Login failed.',
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -26,19 +61,15 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _login() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Login functionality will be connected next.'),
-        ),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    final authProvider = context.watch<AuthProvider>();
+
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Login'),
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -51,39 +82,57 @@ class _LoginScreenState extends State<LoginScreen> {
                   const Icon(
                     Icons.local_parking_rounded,
                     size: 75,
-                    color: AppColors.primary,
+                    color: Colors.blue,
                   ),
                   const SizedBox(height: 16),
-                  const Text(
+
+                  Text(
                     'Welcome Back!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context)
+                        .textTheme
+                        .headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
+
                   const SizedBox(height: 8),
+
                   const Text(
-                    'Login to your SmartPark account',
+                    'Login to continue using SmartPark.',
                     textAlign: TextAlign.center,
                   ),
-                  const SizedBox(height: 35),
+
+                  const SizedBox(height: 32),
+
                   CustomTextField(
                     controller: _emailController,
                     label: 'Email Address',
                     hint: 'Enter your email',
                     keyboardType: TextInputType.emailAddress,
-                    validator: Validators.validateEmail,
-                    prefixIcon: Icons.email_outlined,
+                    prefixIcon: const Icon(Icons.email_outlined),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter your email.';
+                      }
+
+                      if (!RegExp(
+                        r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                      ).hasMatch(value.trim())) {
+                        return 'Enter a valid email address.';
+                      }
+
+                      return null;
+                    },
                   ),
+
                   const SizedBox(height: 18),
+
                   CustomTextField(
                     controller: _passwordController,
                     label: 'Password',
                     hint: 'Enter your password',
                     obscureText: _obscurePassword,
-                    validator: Validators.validatePassword,
-                    prefixIcon: Icons.lock_outline,
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscurePassword
@@ -96,20 +145,44 @@ class _LoginScreenState extends State<LoginScreen> {
                         });
                       },
                     ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your password.';
+                      }
+
+                      if (value.length < 6) {
+                        return 'Password must be at least 6 characters.';
+                      }
+
+                      return null;
+                    },
                   ),
-                  const SizedBox(height: 25),
+
+                  const SizedBox(height: 28),
+
                   CustomButton(
                     text: 'Login',
-                    onPressed: _login,
+                    isLoading: authProvider.isLoading,
+                    onPressed: authProvider.isLoading ? null : _login,
                   ),
-                  const SizedBox(height: 18),
+
+                  const SizedBox(height: 20),
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text("Don't have an account? "),
                       TextButton(
-                        onPressed: () {
-                          // Signup navigation will be connected next.
+                        onPressed: authProvider.isLoading
+                            ? null
+                            : () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                              const SignupScreen(),
+                            ),
+                          );
                         },
                         child: const Text('Sign Up'),
                       ),
