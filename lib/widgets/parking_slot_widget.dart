@@ -1,74 +1,88 @@
 
 import 'package:flutter/material.dart';
-
-enum ParkingSlotStatus {
-  available,
-  occupied,
-  selected,
-}
+import '../models/parking_slot.dart';
 
 class ParkingSlotWidget extends StatelessWidget {
   final String slotNumber;
   final ParkingSlotStatus status;
+  final bool isSelected;
   final VoidCallback? onTap;
 
   const ParkingSlotWidget({
     super.key,
     required this.slotNumber,
     required this.status,
+    this.isSelected = false,
     this.onTap,
   });
 
   Color get _backgroundColor {
+    if (isSelected) return Colors.orange.shade50;
+
     switch (status) {
       case ParkingSlotStatus.available:
         return Colors.green.shade50;
       case ParkingSlotStatus.occupied:
         return Colors.red.shade50;
-      case ParkingSlotStatus.selected:
+      case ParkingSlotStatus.reserved:
         return Colors.orange.shade50;
+      case ParkingSlotStatus.maintenance:
+        return Colors.grey.shade200;
     }
   }
 
   Color get _borderColor {
+    if (isSelected) return Colors.orange;
+
     switch (status) {
       case ParkingSlotStatus.available:
         return Colors.green;
       case ParkingSlotStatus.occupied:
         return Colors.red;
-      case ParkingSlotStatus.selected:
+      case ParkingSlotStatus.reserved:
         return Colors.orange;
+      case ParkingSlotStatus.maintenance:
+        return Colors.grey;
     }
   }
 
   IconData get _icon {
+    if (isSelected) return Icons.check_circle;
+
     switch (status) {
       case ParkingSlotStatus.available:
         return Icons.local_parking;
       case ParkingSlotStatus.occupied:
         return Icons.block;
-      case ParkingSlotStatus.selected:
-        return Icons.check_circle;
+      case ParkingSlotStatus.reserved:
+        return Icons.event_busy;
+      case ParkingSlotStatus.maintenance:
+        return Icons.build;
     }
   }
 
   String get _statusText {
+    if (isSelected) return 'Selected';
+
     switch (status) {
       case ParkingSlotStatus.available:
         return 'Available';
       case ParkingSlotStatus.occupied:
         return 'Occupied';
-      case ParkingSlotStatus.selected:
-        return 'Selected';
+      case ParkingSlotStatus.reserved:
+        return 'Reserved';
+      case ParkingSlotStatus.maintenance:
+        return 'Maintenance';
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final isOccupied = status == ParkingSlotStatus.occupied;
+    final isUnavailable =
+        status != ParkingSlotStatus.available;
 
     return InkWell(
-      onTap: isOccupied ? null : onTap,
+      onTap: isUnavailable ? null : onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(10),
@@ -77,7 +91,7 @@ class ParkingSlotWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: _borderColor,
-            width: status == ParkingSlotStatus.selected ? 2 : 1,
+            width: isSelected ? 2 : 1,
           ),
         ),
         child: Column(
