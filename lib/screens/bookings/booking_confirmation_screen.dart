@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
@@ -34,8 +33,7 @@ class BookingConfirmationScreen extends StatefulWidget {
       _BookingConfirmationScreenState();
 }
 
-class _BookingConfirmationScreenState
-    extends State<BookingConfirmationScreen> {
+class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
   bool _isSaving = false;
 
   Future<void> _confirmBooking() async {
@@ -68,8 +66,7 @@ class _BookingConfirmationScreenState
         createdAt: DateTime.now(),
       );
 
-      final success =
-      await context.read<BookingProvider>().addBooking(booking);
+      final success = await context.read<BookingProvider>().addBooking(booking);
 
       if (!mounted) return;
 
@@ -92,9 +89,8 @@ class _BookingConfirmationScreenState
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _showSuccessDialog() async {
@@ -103,11 +99,7 @@ class _BookingConfirmationScreenState
       barrierDismissible: false,
       builder: (dialogContext) {
         return AlertDialog(
-          icon: const Icon(
-            Icons.check_circle,
-            color: Colors.green,
-            size: 55,
-          ),
+          icon: const Icon(Icons.check_circle, color: Colors.green, size: 55),
           title: const Text('Booking Confirmed!'),
           content: const Text(
             'Your parking booking has been saved successfully.',
@@ -117,9 +109,7 @@ class _BookingConfirmationScreenState
             FilledButton(
               onPressed: () {
                 Navigator.of(dialogContext).pop();
-                Navigator.of(context).popUntil(
-                      (route) => route.isFirst,
-                );
+                Navigator.of(context).popUntil((route) => route.isFirst);
               },
               child: const Text('Done'),
             ),
@@ -152,25 +142,16 @@ class _BookingConfirmationScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Booking Confirmation'),
-      ),
+      appBar: AppBar(title: const Text('Booking Confirmation')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(
-            Icons.local_parking,
-            size: 65,
-            color: Colors.green,
-          ),
+          const Icon(Icons.local_parking, size: 65, color: Colors.green),
           const SizedBox(height: 12),
           const Text(
             'Review Your Booking',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 23,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           const Text(
@@ -194,18 +175,9 @@ class _BookingConfirmationScreenState
                   const SizedBox(height: 6),
                   Text(widget.parkingLot.address),
                   const Divider(height: 25),
-                  _detailRow(
-                    'Parking Slot',
-                    widget.parkingSlot.slotNumber,
-                  ),
-                  _detailRow(
-                    'Floor',
-                    widget.parkingSlot.floor,
-                  ),
-                  _detailRow(
-                    'Vehicle Number',
-                    widget.vehicleNumber,
-                  ),
+                  _detailRow('Parking Slot', widget.parkingSlot.slotNumber),
+                  _detailRow('Floor', widget.parkingSlot.floor),
+                  _detailRow('Vehicle Number', widget.vehicleNumber),
                   _detailRow(
                     'Booking Date',
                     DateFormat('dd MMM yyyy').format(widget.bookingDate),

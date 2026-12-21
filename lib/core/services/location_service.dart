@@ -1,4 +1,3 @@
-
 import 'package:geolocator/geolocator.dart';
 
 class LocationService {
@@ -11,8 +10,7 @@ class LocationService {
 
   // Check and request location permission
   static Future<bool> requestPermission() async {
-    LocationPermission permission =
-        await Geolocator.checkPermission();
+    LocationPermission permission = await Geolocator.checkPermission();
 
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();

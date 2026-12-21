@@ -1,4 +1,3 @@
-
 import '../core/constants/api_constants.dart';
 import '../core/services/api_client.dart';
 import '../models/app_user.dart';
@@ -11,19 +10,14 @@ class AuthService {
     try {
       final response = await ApiClient.post(
         ApiConstants.login,
-        body: {
-          'email': email,
-          'password': password,
-        },
+        body: {'email': email, 'password': password},
       );
 
       final userData = response is Map<String, dynamic>
           ? (response['data'] ?? response)
           : response;
 
-      return AppUser.fromJson(
-        Map<String, dynamic>.from(userData),
-      );
+      return AppUser.fromJson(Map<String, dynamic>.from(userData));
     } catch (e) {
       throw Exception('Login failed: $e');
     }
@@ -50,9 +44,7 @@ class AuthService {
           ? (response['data'] ?? response)
           : response;
 
-      return AppUser.fromJson(
-        Map<String, dynamic>.from(userData),
-      );
+      return AppUser.fromJson(Map<String, dynamic>.from(userData));
     } catch (e) {
       throw Exception('Signup failed: $e');
     }

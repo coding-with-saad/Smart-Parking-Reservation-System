@@ -1,4 +1,3 @@
-
 class AppStrings {
   AppStrings._();
 
@@ -60,6 +59,5 @@ class AppStrings {
       'Something went wrong. Please try again.';
   static const String networkError =
       'Unable to connect. Please check your internet connection.';
-  static const String noParkingFound =
-      'No parking locations found.';
+  static const String noParkingFound = 'No parking locations found.';
 }

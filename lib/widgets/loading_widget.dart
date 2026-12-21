@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class LoadingWidget extends StatelessWidget {
@@ -31,9 +30,8 @@ class LoadingWidget extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey.shade700,
-              ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: Colors.grey.shade700),
             ),
           ],
         ),

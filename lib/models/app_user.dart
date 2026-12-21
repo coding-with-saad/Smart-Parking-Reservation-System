@@ -1,4 +1,3 @@
-
 class AppUser {
   final String id;
   final String fullName;
@@ -29,9 +28,7 @@ class AppUser {
       phoneNumber: json['phoneNumber']?.toString() ?? '',
       profileImage: json['profileImage']?.toString() ?? '',
       vehicleNumber: json['vehicleNumber']?.toString() ?? '',
-      createdAt: DateTime.tryParse(
-        json['createdAt']?.toString() ?? '',
-      ),
+      createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? ''),
       isVerified: json['isVerified'] as bool? ?? false,
     );
   }

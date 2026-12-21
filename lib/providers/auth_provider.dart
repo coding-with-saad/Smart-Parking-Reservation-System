@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../models/app_user.dart';
@@ -34,19 +33,13 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
-  Future<bool> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> login({required String email, required String password}) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
 
     try {
-      _user = await _repository.login(
-        email: email,
-        password: password,
-      );
+      _user = await _repository.login(email: email, password: password);
 
       return true;
     } catch (e) {

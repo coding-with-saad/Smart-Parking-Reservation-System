@@ -1,11 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
+import '../../widgets/app_bottom_navigation.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
-import '../../widgets/app_bottom_navigation.dart';
+import 'login_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -21,8 +21,70 @@ class _SignupScreenState extends State<SignupScreen> {
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   bool _obscurePassword = true;
+  bool _obscureConfirmPassword = true;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  String? _validateName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your full name';
+    }
+    if (value.trim().length < 3) {
+      return 'Name must contain at least 3 characters';
+    }
+    return null;
+  }
+
+  String? _validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your email';
+    }
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(value.trim())) {
+      return 'Please enter a valid email address';
+    }
+    return null;
+  }
+
+  String? _validatePhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your phone number';
+    }
+    if (!RegExp(r'^[0-9+\-\s]{10,15}$').hasMatch(value.trim())) {
+      return 'Please enter a valid phone number';
+    }
+    return null;
+  }
+
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a password';
+    }
+    if (value.length < 6) {
+      return 'Password must be at least 6 characters';
+    }
+    return null;
+  }
+
+  String? _validateConfirmPassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please confirm your password';
+    }
+    if (value != _passwordController.text) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
 
   Future<void> _signup() async {
     if (!_formKey.currentState!.validate()) return;
@@ -39,17 +101,17 @@ class _SignupScreenState extends State<SignupScreen> {
     if (!mounted) return;
 
     if (success) {
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(
-          builder: (_) => const AppBottomNavigation(),
-        ),
-            (route) => false,
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const AppBottomNavigation()),
+        (route) => false,
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            authProvider.errorMessage ?? 'Signup failed.',
+            authProvider.errorMessage ??
+                'Account creation failed. Please try again.',
           ),
           backgroundColor: Colors.red,
         ),
@@ -58,23 +120,10 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   @override
-  void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _phoneController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create Account'),
-        centerTitle: true,
-      ),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -84,35 +133,39 @@ class _SignupScreenState extends State<SignupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const SizedBox(height: 15),
+
                   const Icon(
-                    Icons.person_add_alt_1,
+                    Icons.local_parking_rounded,
                     size: 70,
                     color: Colors.blue,
                   ),
-                  const SizedBox(height: 16),
 
-                  Text(
-                    'Create Your Account',
+                  const SizedBox(height: 18),
+
+                  const Text(
+                    'Create Account',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context)
-                        .textTheme
-                        .headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 27, fontWeight: FontWeight.bold),
                   ),
 
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 8),
+
+                  const Text(
+                    'Register to start using SmartPark',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey),
+                  ),
+
+                  const SizedBox(height: 30),
 
                   CustomTextField(
                     controller: _nameController,
                     label: 'Full Name',
                     hint: 'Enter your full name',
-                    prefixIcon: const Icon(Icons.person_outline),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your name.';
-                      }
-                      return null;
-                    },
+                    prefixIcon: Icons.person_outline,
+                    keyboardType: TextInputType.name,
+                    validator: _validateName,
                   ),
 
                   const SizedBox(height: 16),
@@ -121,21 +174,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: _emailController,
                     label: 'Email Address',
                     hint: 'Enter your email',
+                    prefixIcon: Icons.email_outlined,
                     keyboardType: TextInputType.emailAddress,
-                    prefixIcon: const Icon(Icons.email_outlined),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your email.';
-                      }
-
-                      if (!RegExp(
-                        r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                      ).hasMatch(value.trim())) {
-                        return 'Enter a valid email address.';
-                      }
-
-                      return null;
-                    },
+                    validator: _validateEmail,
                   ),
 
                   const SizedBox(height: 16),
@@ -144,19 +185,9 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: _phoneController,
                     label: 'Phone Number',
                     hint: 'Enter your phone number',
+                    prefixIcon: Icons.phone_outlined,
                     keyboardType: TextInputType.phone,
-                    prefixIcon: const Icon(Icons.phone_outlined),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter your phone number.';
-                      }
-
-                      if (value.trim().length < 10) {
-                        return 'Enter a valid phone number.';
-                      }
-
-                      return null;
-                    },
+                    validator: _validatePhone,
                   ),
 
                   const SizedBox(height: 16),
@@ -165,53 +196,73 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: _passwordController,
                     label: 'Password',
                     hint: 'Create a password',
+                    prefixIcon: Icons.lock_outline,
                     obscureText: _obscurePassword,
-                    prefixIcon: const Icon(Icons.lock_outline),
+                    validator: _validatePassword,
                     suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscurePassword
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                      ),
                       onPressed: () {
                         setState(() {
                           _obscurePassword = !_obscurePassword;
                         });
                       },
+                      icon: Icon(
+                        _obscurePassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                      ),
                     ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter a password.';
-                      }
-
-                      if (value.length < 6) {
-                        return 'Password must be at least 6 characters.';
-                      }
-
-                      return null;
-                    },
-                  ),
-
-                  const SizedBox(height: 28),
-
-                  CustomButton(
-                    text: 'Create Account',
-                    isLoading: authProvider.isLoading,
-                    onPressed:
-                    authProvider.isLoading ? null : _signup,
                   ),
 
                   const SizedBox(height: 16),
 
+                  CustomTextField(
+                    controller: _confirmPasswordController,
+                    label: 'Confirm Password',
+                    hint: 'Re-enter your password',
+                    prefixIcon: Icons.lock_outline,
+                    obscureText: _obscureConfirmPassword,
+                    validator: _validateConfirmPassword,
+                    suffixIcon: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          _obscureConfirmPassword = !_obscureConfirmPassword;
+                        });
+                      },
+                      icon: Icon(
+                        _obscureConfirmPassword
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 25),
+
+                  CustomButton(
+                    text: 'Create Account',
+                    isLoading: authProvider.isLoading,
+                    onPressed: authProvider.isLoading ? null : _signup,
+                  ),
+
+                  const SizedBox(height: 18),
+
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Already have an account? '),
+                      const Text('Already have an account?'),
                       TextButton(
-                        onPressed: authProvider.isLoading
-                            ? null
-                            : () => Navigator.pop(context),
-                        child: const Text('Login'),
+                        onPressed: () {
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LoginScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Login',
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ],
                   ),

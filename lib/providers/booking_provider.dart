@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../models/booking.dart';
@@ -17,21 +16,17 @@ class BookingProvider extends ChangeNotifier {
 
   String? get errorMessage => _errorMessage;
 
-  List<Booking> get upcomingBookings => _bookings
-      .where((b) => b.status == BookingStatus.upcoming)
-      .toList();
+  List<Booking> get upcomingBookings =>
+      _bookings.where((b) => b.status == BookingStatus.upcoming).toList();
 
-  List<Booking> get activeBookings => _bookings
-      .where((b) => b.status == BookingStatus.active)
-      .toList();
+  List<Booking> get activeBookings =>
+      _bookings.where((b) => b.status == BookingStatus.active).toList();
 
-  List<Booking> get completedBookings => _bookings
-      .where((b) => b.status == BookingStatus.completed)
-      .toList();
+  List<Booking> get completedBookings =>
+      _bookings.where((b) => b.status == BookingStatus.completed).toList();
 
-  List<Booking> get cancelledBookings => _bookings
-      .where((b) => b.status == BookingStatus.cancelled)
-      .toList();
+  List<Booking> get cancelledBookings =>
+      _bookings.where((b) => b.status == BookingStatus.cancelled).toList();
 
   Future<void> loadBookings() async {
     _isLoading = true;

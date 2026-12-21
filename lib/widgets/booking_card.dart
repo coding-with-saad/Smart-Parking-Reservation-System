@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -84,10 +83,7 @@ class BookingCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              _infoRow(
-                Icons.location_on_outlined,
-                booking.parkingAddress,
-              ),
+              _infoRow(Icons.location_on_outlined, booking.parkingAddress),
               const SizedBox(height: 8),
               _infoRow(
                 Icons.calendar_today_outlined,
@@ -136,11 +132,7 @@ class BookingCard extends StatelessWidget {
   Widget _infoRow(IconData icon, String text) {
     return Row(
       children: [
-        Icon(
-          icon,
-          size: 17,
-          color: AppColors.textSecondary,
-        ),
+        Icon(icon, size: 17, color: AppColors.textSecondary),
         const SizedBox(width: 8),
         Expanded(
           child: Text(

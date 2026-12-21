@@ -1,4 +1,3 @@
-
 import 'dart:math';
 
 import '../data/demo_parking_data.dart';
@@ -68,21 +67,22 @@ class ParkingRepository {
 
     final nearby = lots.where((lot) {
       return _calculateDistance(
-        latitude,
-        longitude,
-        lot.latitude,
-        lot.longitude,
-      ) <=
+            latitude,
+            longitude,
+            lot.latitude,
+            lot.longitude,
+          ) <=
           maxDistanceKm;
     }).toList();
 
     nearby.sort((a, b) {
       return _calculateDistance(
-        latitude, longitude, a.latitude, a.longitude,
+        latitude,
+        longitude,
+        a.latitude,
+        a.longitude,
       ).compareTo(
-        _calculateDistance(
-          latitude, longitude, b.latitude, b.longitude,
-        ),
+        _calculateDistance(latitude, longitude, b.latitude, b.longitude),
       );
     });
 
@@ -90,17 +90,18 @@ class ParkingRepository {
   }
 
   double _calculateDistance(
-      double lat1,
-      double lon1,
-      double lat2,
-      double lon2,
-      ) {
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) {
     const earthRadius = 6371.0;
 
     final dLat = _toRadians(lat2 - lat1);
     final dLon = _toRadians(lon2 - lon1);
 
-    final a = sin(dLat / 2) * sin(dLat / 2) +
+    final a =
+        sin(dLat / 2) * sin(dLat / 2) +
         cos(_toRadians(lat1)) *
             cos(_toRadians(lat2)) *
             sin(dLon / 2) *

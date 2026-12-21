@@ -1,4 +1,3 @@
-
 import '../models/parking_lot.dart';
 
 class DemoParkingData {

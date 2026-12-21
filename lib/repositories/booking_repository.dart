@@ -1,4 +1,3 @@
-
 import '../core/services/storage_service.dart';
 import '../models/booking.dart';
 
@@ -8,9 +7,7 @@ class BookingRepository {
     try {
       final bookingsJson = await StorageService.getBookings();
 
-      return bookingsJson
-          .map((booking) => Booking.fromJson(booking))
-          .toList();
+      return bookingsJson.map((booking) => Booking.fromJson(booking)).toList();
     } catch (e) {
       throw Exception('Failed to load bookings: $e');
     }
@@ -37,9 +34,7 @@ class BookingRepository {
     try {
       final bookings = await getBookings();
 
-      final index = bookings.indexWhere(
-        (booking) => booking.id == bookingId,
-      );
+      final index = bookings.indexWhere((booking) => booking.id == bookingId);
 
       if (index == -1) {
         throw Exception('Booking not found');

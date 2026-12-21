@@ -1,6 +1,7 @@
-
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../constants/api_constants.dart';
 
 class ApiClient {
@@ -9,9 +10,9 @@ class ApiClient {
   static final http.Client _client = http.Client();
 
   static Map<String, String> get _headers => {
-        'Content-Type': ApiConstants.contentType,
-        'Accept': ApiConstants.accept,
-      };
+    'Content-Type': ApiConstants.contentType,
+    'Accept': ApiConstants.accept,
+  };
 
   static Uri _buildUri(String endpoint) {
     return Uri.parse('${ApiConstants.baseUrl}$endpoint');
@@ -21,10 +22,7 @@ class ApiClient {
   static Future<dynamic> get(String endpoint) async {
     try {
       final response = await _client
-          .get(
-            _buildUri(endpoint),
-            headers: _headers,
-          )
+          .get(_buildUri(endpoint), headers: _headers)
           .timeout(ApiConstants.receiveTimeout);
 
       return _handleResponse(response);
@@ -40,11 +38,7 @@ class ApiClient {
   }) async {
     try {
       final response = await _client
-          .post(
-            _buildUri(endpoint),
-            headers: _headers,
-            body: jsonEncode(body),
-          )
+          .post(_buildUri(endpoint), headers: _headers, body: jsonEncode(body))
           .timeout(ApiConstants.receiveTimeout);
 
       return _handleResponse(response);
@@ -60,11 +54,7 @@ class ApiClient {
   }) async {
     try {
       final response = await _client
-          .put(
-            _buildUri(endpoint),
-            headers: _headers,
-            body: jsonEncode(body),
-          )
+          .put(_buildUri(endpoint), headers: _headers, body: jsonEncode(body))
           .timeout(ApiConstants.receiveTimeout);
 
       return _handleResponse(response);
@@ -77,10 +67,7 @@ class ApiClient {
   static Future<dynamic> delete(String endpoint) async {
     try {
       final response = await _client
-          .delete(
-            _buildUri(endpoint),
-            headers: _headers,
-          )
+          .delete(_buildUri(endpoint), headers: _headers)
           .timeout(ApiConstants.receiveTimeout);
 
       return _handleResponse(response);
@@ -116,9 +103,7 @@ class ApiClient {
         ? decodedBody['message'] ?? decodedBody['error']
         : null;
 
-    throw Exception(
-      message?.toString() ?? 'Request failed: HTTP $statusCode',
-    );
+    throw Exception(message?.toString() ?? 'Request failed: HTTP $statusCode');
   }
 
   // Close HTTP client when no longer needed

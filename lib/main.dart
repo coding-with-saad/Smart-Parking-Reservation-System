@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'app.dart';
@@ -6,7 +5,5 @@ import 'app.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(
-    const SmartParkApp(),
-  );
+  runApp(const SmartParkApp());
 }

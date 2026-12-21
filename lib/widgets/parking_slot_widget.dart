@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/parking_slot.dart';
 
 class ParkingSlotWidget extends StatelessWidget {
@@ -78,8 +78,7 @@ class ParkingSlotWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isUnavailable =
-        status != ParkingSlotStatus.available;
+    final isUnavailable = status != ParkingSlotStatus.available;
 
     return InkWell(
       onTap: isUnavailable ? null : onTap,
@@ -89,34 +88,21 @@ class ParkingSlotWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: _backgroundColor,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: _borderColor,
-            width: isSelected ? 2 : 1,
-          ),
+          border: Border.all(color: _borderColor, width: isSelected ? 2 : 1),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              _icon,
-              color: _borderColor,
-              size: 27,
-            ),
+            Icon(_icon, color: _borderColor, size: 27),
             const SizedBox(height: 6),
             Text(
               slotNumber,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 14,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
             ),
             const SizedBox(height: 3),
             Text(
               _statusText,
-              style: TextStyle(
-                fontSize: 10,
-                color: _borderColor,
-              ),
+              style: TextStyle(fontSize: 10, color: _borderColor),
             ),
           ],
         ),

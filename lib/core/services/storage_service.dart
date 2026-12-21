@@ -1,5 +1,5 @@
-
 import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class StorageService {
@@ -10,15 +10,10 @@ class StorageService {
   static const String _onboardingKey = 'smartpark_onboarding_completed';
 
   // Save bookings
-  static Future<void> saveBookings(
-    List<Map<String, dynamic>> bookings,
-  ) async {
+  static Future<void> saveBookings(List<Map<String, dynamic>> bookings) async {
     final preferences = await SharedPreferences.getInstance();
 
-    await preferences.setString(
-      _bookingsKey,
-      jsonEncode(bookings),
-    );
+    await preferences.setString(_bookingsKey, jsonEncode(bookings));
   }
 
   // Get saved bookings
@@ -51,10 +46,7 @@ class StorageService {
   static Future<void> saveUser(Map<String, dynamic> user) async {
     final preferences = await SharedPreferences.getInstance();
 
-    await preferences.setString(
-      _userKey,
-      jsonEncode(user),
-    );
+    await preferences.setString(_userKey, jsonEncode(user));
   }
 
   // Get saved user profile

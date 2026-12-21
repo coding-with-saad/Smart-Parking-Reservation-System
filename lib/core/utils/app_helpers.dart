@@ -1,44 +1,23 @@
-
 import 'package:flutter/material.dart';
+
 import '../constants/app_colors.dart';
 
 class AppHelpers {
   AppHelpers._();
 
   // Show success message
-  static void showSuccess(
-    BuildContext context,
-    String message,
-  ) {
-    _showSnackBar(
-      context,
-      message,
-      AppColors.success,
-    );
+  static void showSuccess(BuildContext context, String message) {
+    _showSnackBar(context, message, AppColors.success);
   }
 
   // Show error message
-  static void showError(
-    BuildContext context,
-    String message,
-  ) {
-    _showSnackBar(
-      context,
-      message,
-      AppColors.error,
-    );
+  static void showError(BuildContext context, String message) {
+    _showSnackBar(context, message, AppColors.error);
   }
 
   // Show information message
-  static void showInfo(
-    BuildContext context,
-    String message,
-  ) {
-    _showSnackBar(
-      context,
-      message,
-      AppColors.info,
-    );
+  static void showInfo(BuildContext context, String message) {
+    _showSnackBar(context, message, AppColors.info);
   }
 
   // Common snackbar

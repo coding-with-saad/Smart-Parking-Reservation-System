@@ -1,16 +1,12 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/parking_lot.dart';
 
 class ParkingCard extends StatelessWidget {
   final ParkingLot parkingLot;
   final VoidCallback onTap;
 
-  const ParkingCard({
-    super.key,
-    required this.parkingLot,
-    required this.onTap,
-  });
+  const ParkingCard({super.key, required this.parkingLot, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -20,9 +16,7 @@ class ParkingCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       elevation: 1,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -41,22 +35,22 @@ class ParkingCard extends StatelessWidget {
                     ),
                     child: parkingLot.imageUrl.isNotEmpty
                         ? ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.network(
-                        parkingLot.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Icon(
-                          Icons.local_parking,
-                          size: 32,
-                          color: primaryColor,
-                        ),
-                      ),
-                    )
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              parkingLot.imageUrl,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => Icon(
+                                Icons.local_parking,
+                                size: 32,
+                                color: primaryColor,
+                              ),
+                            ),
+                          )
                         : Icon(
-                      Icons.local_parking,
-                      size: 32,
-                      color: primaryColor,
-                    ),
+                            Icons.local_parking,
+                            size: 32,
+                            color: primaryColor,
+                          ),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -98,11 +92,7 @@ class ParkingCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    size: 16,
-                    color: primaryColor,
-                  ),
+                  Icon(Icons.arrow_forward_ios, size: 16, color: primaryColor),
                 ],
               ),
               const Divider(height: 25),
@@ -123,9 +113,7 @@ class ParkingCard extends StatelessWidget {
                     Icons.circle,
                     parkingLot.isOpen ? 'Open' : 'Closed',
                     'Status',
-                    iconColor: parkingLot.isOpen
-                        ? Colors.green
-                        : Colors.red,
+                    iconColor: parkingLot.isOpen ? Colors.green : Colors.red,
                   ),
                 ],
               ),
@@ -137,23 +125,17 @@ class ParkingCard extends StatelessWidget {
   }
 
   Widget _infoItem(
-      IconData icon,
-      String value,
-      String label, {
-        Color? iconColor,
-      }) {
+    IconData icon,
+    String value,
+    String label, {
+    Color? iconColor,
+  }) {
     return Column(
       children: [
         Icon(icon, size: 18, color: iconColor ?? Colors.grey),
         const SizedBox(height: 4),
-        Text(
-          value,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 11, color: Colors.grey),
-        ),
+        Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey)),
       ],
     );
   }

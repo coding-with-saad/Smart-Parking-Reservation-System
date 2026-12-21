@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -12,14 +11,10 @@ import '../bookings/booking_confirmation_screen.dart';
 class SlotSelectionScreen extends StatefulWidget {
   final ParkingLot parkingLot;
 
-  const SlotSelectionScreen({
-    super.key,
-    required this.parkingLot,
-  });
+  const SlotSelectionScreen({super.key, required this.parkingLot});
 
   @override
-  State<SlotSelectionScreen> createState() =>
-      _SlotSelectionScreenState();
+  State<SlotSelectionScreen> createState() => _SlotSelectionScreenState();
 }
 
 class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
@@ -30,18 +25,14 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
   TimeOfDay _startTime = TimeOfDay.now();
   late TimeOfDay _endTime;
 
-  final TextEditingController _vehicleController =
-  TextEditingController();
+  final TextEditingController _vehicleController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
 
     final now = TimeOfDay.now();
-    _endTime = TimeOfDay(
-      hour: (now.hour + 1) % 24,
-      minute: now.minute,
-    );
+    _endTime = TimeOfDay(hour: (now.hour + 1) % 24, minute: now.minute);
 
     _slots = [];
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -51,9 +42,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
   }
 
   bool _sameDate(DateTime a, DateTime b) {
-    return a.year == b.year &&
-        a.month == b.month &&
-        a.day == b.day;
+    return a.year == b.year && a.month == b.month && a.day == b.day;
   }
 
   DateTime _dateTime(TimeOfDay time) {
@@ -86,8 +75,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
         return false;
       }
 
-      return start.isBefore(booking.endTime) &&
-          end.isAfter(booking.startTime);
+      return start.isBefore(booking.endTime) && end.isAfter(booking.startTime);
     });
   }
 
@@ -115,9 +103,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
       _slots = slots;
 
       if (_selectedSlot != null) {
-        final updated = slots.where(
-              (slot) => slot.id == _selectedSlot!.id,
-        );
+        final updated = slots.where((slot) => slot.id == _selectedSlot!.id);
 
         if (updated.isEmpty || !updated.first.isAvailable) {
           _selectedSlot = null;
@@ -185,9 +171,8 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _continueToConfirmation() {
@@ -240,15 +225,11 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Select Parking Slot'),
-      ),
+      appBar: AppBar(title: const Text('Select Parking Slot')),
       body: Consumer<BookingProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading && _slots.isEmpty) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           return SingleChildScrollView(
@@ -265,10 +246,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                 const SizedBox(height: 20),
                 const Text(
                   'Choose Your Slot',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
                 if (_slots.isEmpty)
@@ -279,11 +257,11 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _slots.length,
                     gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                    ),
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                        ),
                     itemBuilder: (context, index) {
                       final slot = _slots[index];
 
@@ -293,10 +271,10 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                         isSelected: _selectedSlot?.id == slot.id,
                         onTap: slot.isAvailable
                             ? () {
-                          setState(() {
-                            _selectedSlot = slot;
-                          });
-                        }
+                                setState(() {
+                                  _selectedSlot = slot;
+                                });
+                              }
                             : null,
                       );
                     },
@@ -304,10 +282,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                 const SizedBox(height: 20),
                 const Text(
                   'Booking Details',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -35,11 +34,8 @@ class _SplashScreenState extends State<SplashScreen> {
         ? const AppBottomNavigation()
         : const LoginScreen();
 
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => destination,
-      ),
-    );
+    Navigator.of(context)
+        .pushReplacement(MaterialPageRoute(builder: (_) => destination));
   }
 
   @override
@@ -49,11 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF123C69),
-              Color(0xFF205A91),
-              Color(0xFF3978AC),
-            ],
+            colors: [Color(0xFF123C69), Color(0xFF205A91), Color(0xFF3978AC)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -61,11 +53,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: const Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.local_parking_rounded,
-              size: 90,
-              color: Colors.white,
-            ),
+            Icon(Icons.local_parking_rounded, size: 90, color: Colors.white),
             SizedBox(height: 20),
             Text(
               'SmartPark',
@@ -78,15 +66,10 @@ class _SplashScreenState extends State<SplashScreen> {
             SizedBox(height: 8),
             Text(
               'Smart Parking & Reservation System',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.white70),
             ),
             SizedBox(height: 40),
-            CircularProgressIndicator(
-              color: Colors.white,
-            ),
+            CircularProgressIndicator(color: Colors.white),
           ],
         ),
       ),

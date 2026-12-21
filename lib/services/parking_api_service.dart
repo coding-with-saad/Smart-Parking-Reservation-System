@@ -1,4 +1,3 @@
-
 import '../core/constants/api_constants.dart';
 import '../core/services/api_client.dart';
 import '../models/parking_lot.dart';
@@ -9,9 +8,7 @@ class ParkingApiService {
 
   // Fetch all parking locations
   static Future<List<ParkingLot>> getParkingLocations() async {
-    final response = await ApiClient.get(
-      ApiConstants.parkingLocations,
-    );
+    final response = await ApiClient.get(ApiConstants.parkingLocations);
 
     final List<dynamic> data;
 
@@ -25,40 +22,29 @@ class ParkingApiService {
 
     return data
         .whereType<Map>()
-        .map(
-          (item) => ParkingLot.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
-        )
+        .map((item) => ParkingLot.fromJson(Map<String, dynamic>.from(item)))
         .toList();
   }
 
   // Fetch details of a specific parking location
-  static Future<ParkingLot> getParkingDetails(
-    String parkingId,
-  ) async {
+  static Future<ParkingLot> getParkingDetails(String parkingId) async {
     final response = await ApiClient.get(
       '${ApiConstants.parkingDetails}/$parkingId',
     );
 
-    final dynamic data =
-        response is Map && response.containsKey('data')
-            ? response['data']
-            : response;
+    final dynamic data = response is Map && response.containsKey('data')
+        ? response['data']
+        : response;
 
     if (data is! Map) {
       throw Exception('Invalid parking details response.');
     }
 
-    return ParkingLot.fromJson(
-      Map<String, dynamic>.from(data),
-    );
+    return ParkingLot.fromJson(Map<String, dynamic>.from(data));
   }
 
   // Fetch parking slots for a specific parking location
-  static Future<List<ParkingSlot>> getParkingSlots(
-    String parkingId,
-  ) async {
+  static Future<List<ParkingSlot>> getParkingSlots(String parkingId) async {
     final response = await ApiClient.get(
       '${ApiConstants.parkingLocations}/$parkingId/slots',
     );
@@ -75,11 +61,7 @@ class ParkingApiService {
 
     return data
         .whereType<Map>()
-        .map(
-          (item) => ParkingSlot.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
-        )
+        .map((item) => ParkingSlot.fromJson(Map<String, dynamic>.from(item)))
         .toList();
   }
 }

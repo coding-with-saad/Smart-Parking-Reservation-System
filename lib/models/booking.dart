@@ -1,10 +1,4 @@
-
-enum BookingStatus {
-  upcoming,
-  active,
-  completed,
-  cancelled,
-}
+enum BookingStatus { upcoming, active, completed, cancelled }
 
 class Booking {
   final String id;
@@ -50,23 +44,19 @@ class Booking {
       slotId: json['slotId']?.toString() ?? '',
       slotNumber: json['slotNumber']?.toString() ?? '',
       vehicleNumber: json['vehicleNumber']?.toString() ?? '',
-      bookingDate: DateTime.tryParse(
-            json['bookingDate']?.toString() ?? '',
-          ) ??
+      bookingDate:
+          DateTime.tryParse(json['bookingDate']?.toString() ?? '') ??
           DateTime.now(),
-      startTime: DateTime.tryParse(
-            json['startTime']?.toString() ?? '',
-          ) ??
+      startTime:
+          DateTime.tryParse(json['startTime']?.toString() ?? '') ??
           DateTime.now(),
-      endTime: DateTime.tryParse(
-            json['endTime']?.toString() ?? '',
-          ) ??
+      endTime:
+          DateTime.tryParse(json['endTime']?.toString() ?? '') ??
           DateTime.now(),
       totalAmount: (json['totalAmount'] as num?)?.toDouble() ?? 0.0,
       status: _parseStatus(json['status']?.toString()),
-      createdAt: DateTime.tryParse(
-            json['createdAt']?.toString() ?? '',
-          ) ??
+      createdAt:
+          DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
           DateTime.now(),
     );
   }
@@ -115,8 +105,7 @@ class Booking {
 
   // Check whether booking can be cancelled
   bool get canBeCancelled {
-    return status == BookingStatus.upcoming ||
-        status == BookingStatus.active;
+    return status == BookingStatus.upcoming || status == BookingStatus.active;
   }
 
   // Create an updated copy of the booking

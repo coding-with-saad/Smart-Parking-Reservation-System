@@ -1,4 +1,3 @@
-
 class Validators {
   Validators._();
 
@@ -25,9 +24,7 @@ class Validators {
       return 'Please enter your email address';
     }
 
-    final emailRegex = RegExp(
-      r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$',
-    );
+    final emailRegex = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$');
 
     if (!emailRegex.hasMatch(value.trim())) {
       return 'Please enter a valid email address';

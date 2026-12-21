@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -42,10 +41,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
     }
   }
 
-  Future<void> _cancelBooking(
-      BuildContext context,
-      Booking booking,
-      ) async {
+  Future<void> _cancelBooking(BuildContext context, Booking booking) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
@@ -70,9 +66,9 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
     if (confirmed != true || !context.mounted) return;
 
-    final success = await context
-        .read<BookingProvider>()
-        .cancelBooking(booking.id);
+    final success = await context.read<BookingProvider>().cancelBooking(
+      booking.id,
+    );
 
     if (!context.mounted) return;
 
@@ -82,7 +78,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
           success
               ? 'Booking cancelled successfully.'
               : context.read<BookingProvider>().errorMessage ??
-              'Unable to cancel booking.',
+                    'Unable to cancel booking.',
         ),
       ),
     );
@@ -102,9 +98,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
           final bookings = _getBookings(provider);
 
           if (provider.isLoading && provider.bookings.isEmpty) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
 
           return Column(
@@ -128,46 +122,41 @@ class _BookingsScreenState extends State<BookingsScreen> {
                 child: bookings.isEmpty
                     ? _emptyBookings()
                     : RefreshIndicator(
-                  onRefresh: provider.loadBookings,
-                  child: ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: bookings.length,
-                    itemBuilder: (context, index) {
-                      final booking = bookings[index];
+                        onRefresh: provider.loadBookings,
+                        child: ListView.builder(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: bookings.length,
+                          itemBuilder: (context, index) {
+                            final booking = bookings[index];
 
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Column(
-                          children: [
-                            BookingCard(booking: booking),
-                            if (booking.canBeCancelled)
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: TextButton.icon(
-                                  onPressed: () {
-                                    _cancelBooking(
-                                      context,
-                                      booking,
-                                    );
-                                  },
-                                  icon: const Icon(
-                                    Icons.cancel_outlined,
-                                    color: Colors.red,
-                                  ),
-                                  label: const Text(
-                                    'Cancel Booking',
-                                    style: TextStyle(
-                                      color: Colors.red,
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Column(
+                                children: [
+                                  BookingCard(booking: booking),
+                                  if (booking.canBeCancelled)
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: TextButton.icon(
+                                        onPressed: () {
+                                          _cancelBooking(context, booking);
+                                        },
+                                        icon: const Icon(
+                                          Icons.cancel_outlined,
+                                          color: Colors.red,
+                                        ),
+                                        label: const Text(
+                                          'Cancel Booking',
+                                          style: TextStyle(color: Colors.red),
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
+                                ],
                               ),
-                          ],
+                            );
+                          },
                         ),
-                      );
-                    },
-                  ),
-                ),
+                      ),
               ),
             ],
           );

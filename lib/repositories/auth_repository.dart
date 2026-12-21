@@ -1,4 +1,3 @@
-
 import '../core/services/storage_service.dart';
 import '../models/app_user.dart';
 import '../services/auth_service.dart';
@@ -25,10 +24,7 @@ class AuthRepository {
     required String password,
   }) async {
     try {
-      final user = await _authService.login(
-        email: email,
-        password: password,
-      );
+      final user = await _authService.login(email: email, password: password);
 
       await StorageService.saveUser(user.toJson());
 

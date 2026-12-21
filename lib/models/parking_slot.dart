@@ -1,10 +1,4 @@
-
-enum ParkingSlotStatus {
-  available,
-  occupied,
-  reserved,
-  maintenance,
-}
+enum ParkingSlotStatus { available, occupied, reserved, maintenance }
 
 class ParkingSlot {
   final String id;

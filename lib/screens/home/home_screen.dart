@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -33,20 +32,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('SmartPark'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('SmartPark'), centerTitle: true),
       body: Consumer<ParkingProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading && provider.parkingLots.isEmpty) {
-            return const LoadingWidget(
-              message: 'Loading parking locations...',
-            );
+            return const LoadingWidget(message: 'Loading parking locations...');
           }
 
-          if (provider.errorMessage != null &&
-              provider.parkingLots.isEmpty) {
+          if (provider.errorMessage != null && provider.parkingLots.isEmpty) {
             return EmptyStateWidget(
               icon: Icons.wifi_off,
               title: 'Unable to Load Parking',
@@ -62,8 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
             return EmptyStateWidget(
               icon: Icons.local_parking,
               title: 'No Parking Available',
-              message:
-              'There are currently no available parking locations.',
+              message: 'There are currently no available parking locations.',
               buttonText: 'Refresh',
               onButtonPressed: _refreshParking,
             );
@@ -76,9 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Text(
                   'Find Your Parking',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
+                  style: Theme.of(context).textTheme.headlineSmall
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
@@ -89,14 +79,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 20),
 
                 Row(
-                  mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       'Available Parking',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleLarge
+                      style: Theme.of(context).textTheme.titleLarge
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     Text('${parkingLots.length} locations'),
@@ -106,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 12),
 
                 ...parkingLots.map(
-                      (parkingLot) => Padding(
+                  (parkingLot) => Padding(
                     padding: const EdgeInsets.only(bottom: 14),
                     child: ParkingCard(
                       parkingLot: parkingLot,
@@ -114,9 +101,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => ParkingDetailsScreen(
-                              parkingLot: parkingLot,
-                            ),
+                            builder: (_) =>
+                                ParkingDetailsScreen(parkingLot: parkingLot),
                           ),
                         );
                       },

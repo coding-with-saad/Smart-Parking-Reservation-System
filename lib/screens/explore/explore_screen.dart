@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,8 +15,7 @@ class ExploreScreen extends StatefulWidget {
 }
 
 class _ExploreScreenState extends State<ExploreScreen> {
-  final TextEditingController _searchController =
-  TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   bool _availableOnly = false;
   String _searchQuery = '';
@@ -65,20 +63,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Explore Parking'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Explore Parking'), centerTitle: true),
       body: Consumer<ParkingProvider>(
         builder: (context, provider, child) {
           if (provider.isLoading && provider.parkingLots.isEmpty) {
-            return const LoadingWidget(
-              message: 'Finding parking locations...',
-            );
+            return const LoadingWidget(message: 'Finding parking locations...');
           }
 
-          if (provider.errorMessage != null &&
-              provider.parkingLots.isEmpty) {
+          if (provider.errorMessage != null && provider.parkingLots.isEmpty) {
             return EmptyStateWidget(
               icon: Icons.wifi_off,
               title: 'Unable to Load Parking',
@@ -148,13 +140,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     child: EmptyStateWidget(
                       icon: Icons.search_off,
                       title: 'No Results Found',
-                      message:
-                      'Try another search term or change the filter.',
+                      message: 'Try another search term or change the filter.',
                     ),
                   )
                 else
                   ...lots.map(
-                        (lot) => Padding(
+                    (lot) => Padding(
                       padding: const EdgeInsets.only(bottom: 14),
                       child: ParkingCard(
                         parkingLot: lot,
@@ -162,9 +153,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => ParkingDetailsScreen(
-                                parkingLot: lot,
-                              ),
+                              builder: (_) =>
+                                  ParkingDetailsScreen(parkingLot: lot),
                             ),
                           );
                         },

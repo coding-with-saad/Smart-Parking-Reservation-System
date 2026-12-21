@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../models/parking_lot.dart';
@@ -7,19 +6,14 @@ import 'slot_selection_screen.dart';
 class ParkingDetailsScreen extends StatelessWidget {
   final ParkingLot parkingLot;
 
-  const ParkingDetailsScreen({
-    super.key,
-    required this.parkingLot,
-  });
+  const ParkingDetailsScreen({super.key, required this.parkingLot});
 
   @override
   Widget build(BuildContext context) {
     final lot = parkingLot;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Parking Details'),
-      ),
+      appBar: AppBar(title: const Text('Parking Details')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -29,14 +23,14 @@ class ParkingDetailsScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               child: lot.imageUrl.isNotEmpty
                   ? Image.network(
-                lot.imageUrl,
-                height: 210,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return _imagePlaceholder();
-                },
-              )
+                      lot.imageUrl,
+                      height: 210,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return _imagePlaceholder();
+                      },
+                    )
                   : _imagePlaceholder(),
             ),
 
@@ -44,10 +38,7 @@ class ParkingDetailsScreen extends StatelessWidget {
 
             Text(
               lot.name,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
@@ -56,9 +47,7 @@ class ParkingDetailsScreen extends StatelessWidget {
               children: [
                 const Icon(Icons.location_on_outlined, size: 19),
                 const SizedBox(width: 5),
-                Expanded(
-                  child: Text('${lot.address}, ${lot.city}'),
-                ),
+                Expanded(child: Text('${lot.address}, ${lot.city}')),
               ],
             ),
 
@@ -116,10 +105,7 @@ class ParkingDetailsScreen extends StatelessWidget {
 
             const Text(
               'About this Parking',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
 
@@ -133,10 +119,7 @@ class ParkingDetailsScreen extends StatelessWidget {
 
             const Text(
               'Amenities',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
 
@@ -148,10 +131,7 @@ class ParkingDetailsScreen extends StatelessWidget {
                 runSpacing: 8,
                 children: lot.amenities.map((amenity) {
                   return Chip(
-                    avatar: const Icon(
-                      Icons.check_circle_outline,
-                      size: 17,
-                    ),
+                    avatar: const Icon(Icons.check_circle_outline, size: 17),
                     label: Text(amenity),
                   );
                 }).toList(),
@@ -164,15 +144,14 @@ class ParkingDetailsScreen extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: lot.isOpen && lot.hasAvailableSlots
                     ? () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => SlotSelectionScreen(
-                        parkingLot: lot,
-                      ),
-                    ),
-                  );
-                }
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                SlotSelectionScreen(parkingLot: lot),
+                          ),
+                        );
+                      }
                     : null,
                 icon: const Icon(Icons.event_available),
                 label: const Text('Select Parking Slot'),
@@ -212,11 +191,7 @@ class ParkingDetailsScreen extends StatelessWidget {
       height: 210,
       width: double.infinity,
       color: Colors.grey.shade200,
-      child: const Icon(
-        Icons.local_parking,
-        size: 70,
-        color: Colors.grey,
-      ),
+      child: const Icon(Icons.local_parking, size: 70, color: Colors.grey),
     );
   }
 }
