@@ -1,8 +1,6 @@
 
 import 'package:flutter/material.dart';
 
-import '../core/constants/app_colors.dart';
-
 class EmptyStateWidget extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -21,48 +19,38 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).colorScheme.primary;
+
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(28),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              height: 90,
-              width: 90,
-              decoration: BoxDecoration(
-                color: AppColors.primaryLight,
-                borderRadius: BorderRadius.circular(25),
-              ),
-              child: Icon(
-                icon,
-                size: 45,
-                color: AppColors.primary,
-              ),
+            Icon(
+              icon,
+              size: 75,
+              color: primaryColor.withValues(alpha: 0.65),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 19,
+              style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 10),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.5,
-                color: AppColors.textSecondary,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: Colors.grey,
               ),
             ),
             if (buttonText != null && onButtonPressed != null) ...[
               const SizedBox(height: 22),
-              ElevatedButton(
+              FilledButton(
                 onPressed: onButtonPressed,
                 child: Text(buttonText!),
               ),
