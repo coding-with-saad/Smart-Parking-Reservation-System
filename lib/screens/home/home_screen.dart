@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/parking_provider.dart';
-import '../../widgets/parking_card.dart';
 import '../../widgets/empty_state_widget.dart';
 import '../../widgets/loading_widget.dart';
+import '../../widgets/parking_card.dart';
+import '../../widgets/vehicle_type_selector.dart';
 import '../parking/parking_details_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -51,16 +52,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
           final parkingLots = provider.availableParkingLots;
 
-          if (parkingLots.isEmpty) {
-            return EmptyStateWidget(
-              icon: Icons.local_parking,
-              title: 'No Parking Available',
-              message: 'There are currently no available parking locations.',
-              buttonText: 'Refresh',
-              onButtonPressed: _refreshParking,
-            );
-          }
-
           return RefreshIndicator(
             onRefresh: _refreshParking,
             child: ListView(
@@ -76,7 +67,15 @@ class _HomeScreenState extends State<HomeScreen> {
                   'Choose a parking location and reserve your slot.',
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
+
+                const Text(
+                  'Select Vehicle Type',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                ),
+                const SizedBox(height: 4),
+                const VehicleTypeSelector(),
+                const SizedBox(height: 16),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -92,23 +91,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 const SizedBox(height: 12),
 
-                ...parkingLots.map(
-                  (parkingLot) => Padding(
-                    padding: const EdgeInsets.only(bottom: 14),
-                    child: ParkingCard(
-                      parkingLot: parkingLot,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                ParkingDetailsScreen(parkingLot: parkingLot),
-                          ),
-                        );
-                      },
+                if (parkingLots.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: EmptyStateWidget(
+                      icon: Icons.block,
+                      title: 'No Eligible Parking Available',
+                      message:
+                          '${provider.selectedVehicleType} parking is not permitted in available locations. Try selecting a different vehicle type.',
+                      buttonText: 'Refresh',
+                      onButtonPressed: _refreshParking,
+                    ),
+                  )
+                else
+                  ...parkingLots.map(
+                    (parkingLot) => Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: ParkingCard(
+                        parkingLot: parkingLot,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ParkingDetailsScreen(parkingLot: parkingLot),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           );

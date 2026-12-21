@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/parking_lot.dart';
 import '../../providers/parking_provider.dart';
-import '../../widgets/parking_card.dart';
 import '../../widgets/empty_state_widget.dart';
 import '../../widgets/loading_widget.dart';
+import '../../widgets/parking_card.dart';
+import '../../widgets/vehicle_type_selector.dart';
 import '../parking/parking_details_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -30,12 +32,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
     });
   }
 
-  List<dynamic> _filterParkingLots(ParkingProvider provider) {
-    var lots = provider.parkingLots;
-
-    if (_availableOnly) {
-      lots = provider.availableParkingLots;
-    }
+  List<ParkingLot> _filterParkingLots(ParkingProvider provider) {
+    var lots = _availableOnly
+        ? provider.availableParkingLots
+        : provider.eligibleParkingLots;
 
     if (_searchQuery.isNotEmpty) {
       lots = lots.where((lot) {
@@ -114,6 +114,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 const SizedBox(height: 12),
 
+                const Text(
+                  'Vehicle Type',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                ),
+                const SizedBox(height: 4),
+                const VehicleTypeSelector(),
+
+                const SizedBox(height: 8),
+
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Available parking only'),
@@ -135,12 +144,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 const SizedBox(height: 12),
 
                 if (lots.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 60),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 40),
                     child: EmptyStateWidget(
                       icon: Icons.search_off,
-                      title: 'No Results Found',
-                      message: 'Try another search term or change the filter.',
+                      title: 'No Eligible Parking Found',
+                      message:
+                          'No ${provider.selectedVehicleType} parking available matching your criteria in ${provider.selectedVehicleType == 'Truck'
+                              ? 'Islamabad'
+                              : provider.selectedVehicleType == 'Rickshaw' || provider.selectedVehicleType == 'Other'
+                              ? 'Rawalpindi'
+                              : 'selected filters'}.',
                     ),
                   )
                 else

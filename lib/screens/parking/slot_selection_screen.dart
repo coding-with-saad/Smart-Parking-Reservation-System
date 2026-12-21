@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/utils/validators.dart';
 import '../../models/booking.dart';
 import '../../models/parking_lot.dart';
 import '../../models/parking_slot.dart';
 import '../../providers/booking_provider.dart';
+import '../../providers/parking_provider.dart';
 import '../../widgets/parking_slot_widget.dart';
+import '../../widgets/vehicle_type_selector.dart';
 import '../bookings/booking_confirmation_screen.dart';
 
 class SlotSelectionScreen extends StatefulWidget {
@@ -176,13 +179,26 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
   }
 
   void _continueToConfirmation() {
+    final selectedVehicle = context.read<ParkingProvider>().selectedVehicleType;
+
+    if (!widget.parkingLot.isVehicleTypeAllowed(selectedVehicle)) {
+      _showMessage(
+        '$selectedVehicle parking is not permitted in ${widget.parkingLot.city}.',
+      );
+      return;
+    }
+
     if (_selectedSlot == null) {
       _showMessage('Please select an available parking slot.');
       return;
     }
 
-    if (_vehicleController.text.trim().isEmpty) {
-      _showMessage('Please enter your vehicle number.');
+    final vehicleError = Validators.validateVehicleNumber(
+      _vehicleController.text,
+    );
+
+    if (vehicleError != null) {
+      _showMessage(vehicleError);
       return;
     }
 
@@ -206,7 +222,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
         builder: (_) => BookingConfirmationScreen(
           parkingLot: widget.parkingLot,
           parkingSlot: _selectedSlot!,
-          vehicleNumber: _vehicleController.text.trim(),
+          vehicleNumber: _vehicleController.text.trim().toUpperCase(),
           bookingDate: _bookingDate,
           startTime: start,
           endTime: end,
@@ -242,7 +258,14 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
-                Text(widget.parkingLot.address),
+                Text('${widget.parkingLot.address}, ${widget.parkingLot.city}'),
+                const SizedBox(height: 16),
+                const Text(
+                  'Vehicle Type',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                const VehicleTypeSelector(),
                 const SizedBox(height: 20),
                 const Text(
                   'Choose Your Slot',
@@ -319,7 +342,7 @@ class _SlotSelectionScreenState extends State<SlotSelectionScreen> {
                   textCapitalization: TextCapitalization.characters,
                   decoration: const InputDecoration(
                     labelText: 'Vehicle Number',
-                    hintText: 'e.g. ABC-123',
+                    hintText: 'e.g. ABC-123 or LEB-1234',
                     border: OutlineInputBorder(),
                   ),
                 ),

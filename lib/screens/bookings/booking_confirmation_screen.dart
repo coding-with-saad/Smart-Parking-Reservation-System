@@ -7,6 +7,7 @@ import '../../models/parking_lot.dart';
 import '../../models/parking_slot.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/booking_provider.dart';
+import '../../providers/parking_provider.dart';
 
 class BookingConfirmationScreen extends StatefulWidget {
   final ParkingLot parkingLot;
@@ -43,6 +44,15 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
 
     if (user == null) {
       _showMessage('Please login before confirming your booking.');
+      return;
+    }
+
+    final selectedVehicle = context.read<ParkingProvider>().selectedVehicleType;
+
+    if (!widget.parkingLot.isVehicleTypeAllowed(selectedVehicle)) {
+      _showMessage(
+        'Booking failed: $selectedVehicle parking is not permitted in ${widget.parkingLot.city}.',
+      );
       return;
     }
 
@@ -141,6 +151,10 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final selectedVehicle = context
+        .watch<ParkingProvider>()
+        .selectedVehicleType;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Booking Confirmation')),
       body: ListView(
@@ -175,6 +189,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   const SizedBox(height: 6),
                   Text(widget.parkingLot.address),
                   const Divider(height: 25),
+                  _detailRow('Vehicle Type', selectedVehicle),
                   _detailRow('Parking Slot', widget.parkingSlot.slotNumber),
                   _detailRow('Floor', widget.parkingSlot.floor),
                   _detailRow('Vehicle Number', widget.vehicleNumber),

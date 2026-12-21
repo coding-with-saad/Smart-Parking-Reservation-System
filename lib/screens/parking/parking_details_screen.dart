@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/parking_lot.dart';
+import '../../providers/parking_provider.dart';
 import 'slot_selection_screen.dart';
 
 class ParkingDetailsScreen extends StatelessWidget {
@@ -11,6 +13,9 @@ class ParkingDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lot = parkingLot;
+    final parkingProvider = context.watch<ParkingProvider>();
+    final selectedVehicle = parkingProvider.selectedVehicleType;
+    final isAllowed = lot.isVehicleTypeAllowed(selectedVehicle);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Parking Details')),
@@ -68,7 +73,35 @@ class ParkingDetailsScreen extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
+
+            if (!isAllowed)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.red.shade200),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.block, color: Colors.red),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        '$selectedVehicle parking is not permitted in ${lot.city}.',
+                        style: TextStyle(
+                          color: Colors.red.shade800,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+            const SizedBox(height: 16),
 
             Card(
               child: Padding(
@@ -142,7 +175,7 @@ class ParkingDetailsScreen extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: lot.isOpen && lot.hasAvailableSlots
+                onPressed: lot.isOpen && lot.hasAvailableSlots && isAllowed
                     ? () {
                         Navigator.push(
                           context,
@@ -154,7 +187,11 @@ class ParkingDetailsScreen extends StatelessWidget {
                       }
                     : null,
                 icon: const Icon(Icons.event_available),
-                label: const Text('Select Parking Slot'),
+                label: Text(
+                  !isAllowed
+                      ? '$selectedVehicle Not Allowed in ${lot.city}'
+                      : 'Select Parking Slot',
+                ),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
