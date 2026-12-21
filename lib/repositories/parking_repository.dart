@@ -30,14 +30,16 @@ class ParkingRepository {
     try {
       return await ParkingApiService.getParkingSlots(parkingId);
     } catch (_) {
-      ParkingLot? lot;
+      ParkingLot? foundLot;
 
-      for (final item in DemoParkingData.parkingLots) {
-        if (item.id == parkingId) {
-          lot = item;
+      for (final lot in DemoParkingData.parkingLots) {
+        if (lot.id == parkingId) {
+          foundLot = lot;
           break;
         }
       }
+
+      final lot = foundLot;
 
       if (lot == null) {
         throw Exception('Parking location not found.');
@@ -45,7 +47,7 @@ class ParkingRepository {
 
       return List.generate(lot.totalSlots, (index) {
         return ParkingSlot(
-          id: '${lot!.id}-slot-${index + 1}',
+          id: '${lot.id}-slot-${index + 1}',
           parkingLotId: lot.id,
           slotNumber: 'A${index + 1}',
           status: index < lot.availableSlots
@@ -62,29 +64,29 @@ class ParkingRepository {
     required double longitude,
     double maxDistanceKm = 20,
   }) async {
-    final parkingLots = await getParkingLocations();
+    final lots = await getParkingLocations();
 
-    final nearbyLots = parkingLots.where((parking) {
-      final distance = _calculateDistance(
+    final nearby = lots.where((lot) {
+      return _calculateDistance(
         latitude,
         longitude,
-        parking.latitude,
-        parking.longitude,
-      );
-      return distance <= maxDistanceKm;
+        lot.latitude,
+        lot.longitude,
+      ) <=
+          maxDistanceKm;
     }).toList();
 
-    nearbyLots.sort((a, b) {
-      final distanceA = _calculateDistance(
+    nearby.sort((a, b) {
+      return _calculateDistance(
         latitude, longitude, a.latitude, a.longitude,
+      ).compareTo(
+        _calculateDistance(
+          latitude, longitude, b.latitude, b.longitude,
+        ),
       );
-      final distanceB = _calculateDistance(
-        latitude, longitude, b.latitude, b.longitude,
-      );
-      return distanceA.compareTo(distanceB);
     });
 
-    return nearbyLots;
+    return nearby;
   }
 
   double _calculateDistance(

@@ -36,10 +36,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
       case 2:
         return provider.completedBookings;
       case 3:
-        return provider.bookings
-            .where((booking) =>
-        booking.status == BookingStatus.cancelled)
-            .toList();
+        return provider.cancelledBookings;
       default:
         return provider.bookings;
     }
@@ -73,23 +70,22 @@ class _BookingsScreenState extends State<BookingsScreen> {
 
     if (confirmed != true || !context.mounted) return;
 
-    try {
-      await context.read<BookingProvider>().cancelBooking(booking.id);
+    final success = await context
+        .read<BookingProvider>()
+        .cancelBooking(booking.id);
 
-      if (!context.mounted) return;
+    if (!context.mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Booking cancelled successfully.'),
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          success
+              ? 'Booking cancelled successfully.'
+              : context.read<BookingProvider>().errorMessage ??
+              'Unable to cancel booking.',
         ),
-      );
-    } catch (e) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Unable to cancel booking: $e')),
-      );
-    }
+      ),
+    );
   }
 
   @override
@@ -128,7 +124,6 @@ class _BookingsScreenState extends State<BookingsScreen> {
                   ],
                 ),
               ),
-
               Expanded(
                 child: bookings.isEmpty
                     ? _emptyBookings()
@@ -141,9 +136,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                       final booking = bookings[index];
 
                       return Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: 12,
-                        ),
+                        padding: const EdgeInsets.only(bottom: 12),
                         child: Column(
                           children: [
                             BookingCard(booking: booking),
