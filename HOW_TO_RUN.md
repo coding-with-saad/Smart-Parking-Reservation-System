@@ -34,7 +34,7 @@ flutter analyze
 ### Step 4: App Run Karein (Emulator ya Device par)
 Apne emulator ko start karein ya phone connect karein, phir app run karne ke liye yeh command chalayein:
 ```bash
-flutter run
+flutter run -d 080293722H001551 
 ```
 
 ### Step 5: Release APK Build Karein (Phone par direct install karne ke liye)
